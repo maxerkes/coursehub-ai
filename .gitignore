@@ -9,3 +9,5 @@ dist/
 *.gguf
 data/shop.db*
 logs/*.jsonl
+.tools/
+*.tsbuildinfo

@@ -4,10 +4,12 @@ from pydantic import BaseModel
 
 from . import llm
 from .chat import router
+from .portal import router as portal
 from .config import LLM_MODEL
 
 app = FastAPI(title="CourseHub AI")
 app.include_router(router)
+app.include_router(portal)
 
 
 class Health(BaseModel):
