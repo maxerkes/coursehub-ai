@@ -151,6 +151,11 @@ def main():
         seed = path.read_bytes()
         if args.regrade:
             info["source"] = args.regrade.name
+            original = json.loads((args.regrade / "config.json").read_text("utf-8"))
+            info["doc_mode"] = original.get("doc_mode", "full_context")
+            info["generation_git"] = original["git"]
+            info["repeats"] = original["repeats"]
+            info["cases"] = original["cases"]
             saved = [json.loads(s) for s in (args.regrade / "runs.jsonl").read_text("utf-8").splitlines()]
             jobs = [(next(c for c in CASES if c["id"] == r["case_id"]), r["repeat"], r) for r in saved]
         else:

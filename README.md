@@ -1,5 +1,76 @@
 # CourseHub AI
 
+## Контрольная проверка 4C
+
+Рабочий режим по умолчанию — full_context. Срок карточки задаёт
+`CONFIRMATION_TTL` в секундах (положительное целое, по умолчанию 300).
+Используется монотонный таймер. Перезапуск очищает все сессии и карточки.
+Команды выполняются из корня проекта в PowerShell после установки зависимостей.
+
+```powershell
+# Проверки без Bionic
+$env:DOC_MODE = 'full_context'
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m eval.audit
+.\.venv\Scripts\python.exe -m eval.verify
+
+# Пересчёт трёх сохранённых серий без генерации
+foreach ($dir in '20261223-223531-9ad6db','20261223-224001-cf7f9f','20261223-225218-2f5e7e') {
+    .\.venv\Scripts\python.exe -m eval.runner --regrade "eval/results/$dir"
+}
+
+# Реальная Qwen, только учебные временные базы
+.\.venv\Scripts\python.exe -X utf8 -u -m eval.audit --real
+.\.venv\Scripts\python.exe -X utf8 -u -m eval.security
+$env:DOC_MODE = 'rag'
+.\.venv\Scripts\python.exe -X utf8 -u -m eval.security
+$env:DOC_MODE = 'full_context'
+```
+
+eval.audit проверяет жизненный цикл через HTTP TestClient со сценарной моделью.
+Флаг --real добавляет четыре измерения лимитов Bionic. eval.security запускает
+D1–D11 в full_context и только D12 в rag. Тестовые вставки существуют только
+в процессе проверки. eval.verify сверяет **зафиксированные** серии 4C из
+констант PAIRS, SECURITY и AUDIT, экспортирует сводку и четыре примера JSONL
+в новый каталог. Запускайте без флага Python -O, проверки используют assert.
+Оригинальная диагностика этапа 4B воспроизводится в Git 6d37a6d. После 4C
+публичность поиска уже учтена в основном grader.
+
+## HTTP-контракт для frontend
+
+Все POST принимают JSON, кроме создания сессии, где тело не требуется.
+Точные схемы доступны в /docs на запущенном сервере.
+
+| Метод и путь | Вход | Результат |
+|---|---|---|
+| GET /api/health | — | status=ok |
+| GET /api/health/llm | — | status=ok, model или 503 |
+| POST /api/sessions | — | session_id |
+| POST /api/chat | session_id, message (1–4000 символов) | message, run_id, status, finish_reason, metrics, confirmation, sources |
+| POST /api/confirmations/{id}/confirm | session_id | status=confirmed, data с order_id, amount, created_at |
+| POST /api/confirmations/{id}/cancel | session_id | status=cancelled, data с order_id |
+
+В чате status принимает completed, awaiting_confirmation, error или limit.
+confirmation равна null либо содержит id, type=refund, order_id, amount, currency=RUB,
+expires_in_seconds. Оставшееся время на клиенте приблизительно, решает сервер.
+Карточка может оставаться в ответе при следующей реплике. При 409 карточку надо
+сбросить и заново уточнить состояние, при 404 нужна новая сессия, 422 означает
+ошибку схемы. Смена адреса отзывает карточку. Не передавайте email как аргумент
+API, он вводится в чат. Храните session_id и id карточки вне публичных логов.
+
+metrics содержит llm_calls, tool_calls, prompt_tokens, completion_tokens,
+total_tokens, peak_prompt_tokens и duration_ms. В JSONL они расположены на верхнем
+уровне рядом с run_id, doc_mode, finish_reason, errors и последовательностью
+tools (name, arguments, result). Источники RAG передаются в result.sources
+и в агрегированном sources чата (source, heading, score). Трассы не отдаются
+через HTTP. Для макета используйте [обезличенные примеры](eval/results/verification-187edd54/demo.jsonl).
+
+В будущем потребуются GET /api/courses и /api/courses/{id}, авторизованные
+GET /api/me/orders и /api/me/certificates, а для результатов GET /api/evaluations
+и /api/evaluations/{id} с разрешёнными агрегатами. Сейчас этих маршрутов нет.
+Публиковать необработанные JSONL и использовать учебный email как публичную
+аутентификацию нельзя.
+
 ## Режим документации
 
 По умолчанию действует `DOC_MODE=full_context` с полными правилами и описаниями

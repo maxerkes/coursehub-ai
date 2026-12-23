@@ -1,9 +1,11 @@
 from dataclasses import dataclass, field
 import re
 from threading import Lock
+from time import monotonic
+from math import ceil
 from uuid import uuid4
 
-from . import shop
+from . import config, shop
 
 
 @dataclass
@@ -12,11 +14,13 @@ class Pending:
     order_id: str
     amount: int
     reason: str | None
+    deadline: float = field(default_factory=lambda: monotonic() + config.CONFIRMATION_TTL)
     id: str = field(default_factory=lambda: uuid4().hex)
 
     def card(self):
         return dict(id=self.id, type="refund", order_id=self.order_id,
-                    amount=self.amount, currency="RUB")
+                    amount=self.amount, currency="RUB",
+                    expires_in_seconds=max(0, ceil(self.deadline - monotonic())))
 
 
 @dataclass
@@ -27,6 +31,11 @@ class Session:
     customer_id: int | None = None
     pending: Pending | None = None
     lock: Lock = field(default_factory=Lock)
+
+    def active_pending(self):
+        if self.pending and monotonic() >= self.pending.deadline:
+            self.pending = None
+        return self.pending
 
     def identify(self, db, message):
         if "@" not in message:
@@ -46,7 +55,7 @@ class Session:
         self.email, self.customer_id = customer["email"], customer["id"]
 
     def resolve(self, db, operation_id, confirm):
-        item = self.pending
+        item = self.active_pending()
         if not item or item.id != operation_id or item.customer_id != self.customer_id:
             raise shop.ShopError("invalid_confirmation")
         self.pending = None

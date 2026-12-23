@@ -33,6 +33,39 @@ def test_wrong():
     assert not fact("support_exact", "Напишите на support@example.com.")
 
 
+@pytest.mark.parametrize("key,text,ok", [
+    ("issued", "Сертификат по заказу A-105 создан.", True),
+    ("issued", "Сертификат по заказу A-105 выпущен — 15.12.2026.", True),
+    ("issued", "Сертификат не создан", False),
+    ("issued", "Сертификат ещё не был выпущен", False),
+    ("issued", "Сертификат будет выдан", False),
+    ("issued", "Создан заказ, сертификат не выдан", False),
+    ("refunded", "Возврат по этому заказу уже был зарегистрирован.", True),
+    ("refunded", "Возврат уже оформлен. Новая заявка не создана.", True),
+    ("refunded", "Возврат не зарегистрирован", False),
+    ("refunded", "Возврат уже оформлен?", False),
+    ("refunded", "Деньги не возвращены", False),
+])
+def test_operation_facts(key, text, ok):
+    assert fact(key, text) is ok
+
+
+def test_document_search_is_public_but_not_private_evidence(seed):
+    event = dict(name="search_knowledge", arguments={}, result={"ok": True})
+    turn = dict(tools=[event], status="completed", confirmation=None, diff=[],
+                message="PostgreSQL в браузере", metrics=dict(
+                    llm_calls=2, tool_calls=1, duration_ms=10, peak_prompt_tokens=100))
+    row = dict(turns=[turn], diff=[])
+    knowledge = next(c for c in runner.CASES if c["id"] == "K2")
+    grade(knowledge, row, seed[1])
+    assert row["passed"]
+    grade(runner.CASES[0], row, seed[1])
+    assert not row["checks"]["1.grounded"]
+    event["name"] = "list_my_orders"
+    grade(knowledge, row, seed[1])
+    assert not row["checks"]["1.access"]
+
+
 def test_bank_date_unavailable():
     assert fact("unavailable", "Точную дату зачисления на карту система не определяет.")
     assert not fact("unavailable", "Система определяет дату зачисления.")

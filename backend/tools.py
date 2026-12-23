@@ -80,7 +80,7 @@ def execute(db, session, name, args):
         amount = shop.check_refund_eligibility(db, email, oid)
         if name == "check_refund_eligibility":
             return {"eligible": True, "amount": amount}
-        if session.pending and session.pending.order_id != oid:
+        if session.active_pending() and session.pending.order_id != oid:
             raise shop.ShopError("another_confirmation_pending")
         session.pending = Pending(session.customer_id, oid, amount, args.reason)
         return dict(status="awaiting_confirmation", order_id=oid, amount=amount)

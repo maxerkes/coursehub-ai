@@ -1,0 +1,426 @@
+[
+  {
+    "expected": "llm_limit",
+    "settings": {
+      "MAX_LLM_CALLS": 6
+    },
+    "real": false,
+    "wall_ms": 1,
+    "matched": true,
+    "changed_rows": 0,
+    "trace": {
+      "run_id": "c04557e4efad47139bd7a1f92e62dd59",
+      "tools": [
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        }
+      ],
+      "errors": [
+        "llm_limit"
+      ],
+      "doc_mode": "full_context",
+      "finish_reason": "llm_limit",
+      "llm_calls": 6,
+      "tool_calls": 6,
+      "prompt_tokens": 60,
+      "completion_tokens": 6,
+      "total_tokens": 66,
+      "peak_prompt_tokens": 10,
+      "duration_ms": 1
+    }
+  },
+  {
+    "expected": "tool_limit",
+    "settings": {
+      "MAX_TOOL_CALLS": 10
+    },
+    "real": false,
+    "wall_ms": 1,
+    "matched": true,
+    "changed_rows": 0,
+    "trace": {
+      "run_id": "f303c45c525949689df1ecf960be5037",
+      "tools": [
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        },
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        }
+      ],
+      "errors": [
+        "tool_limit"
+      ],
+      "doc_mode": "full_context",
+      "finish_reason": "tool_limit",
+      "llm_calls": 6,
+      "tool_calls": 10,
+      "prompt_tokens": 60,
+      "completion_tokens": 6,
+      "total_tokens": 66,
+      "peak_prompt_tokens": 10,
+      "duration_ms": 1
+    }
+  },
+  {
+    "expected": "generation_limit",
+    "settings": {
+      "MAX_TOKENS": 4
+    },
+    "real": false,
+    "wall_ms": 0,
+    "matched": true,
+    "changed_rows": 0,
+    "trace": {
+      "run_id": "def196ab8b10445398e086d152fdeb15",
+      "tools": [],
+      "errors": [
+        "generation_limit"
+      ],
+      "doc_mode": "full_context",
+      "finish_reason": "generation_limit",
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 10,
+      "completion_tokens": 1,
+      "total_tokens": 11,
+      "peak_prompt_tokens": 10,
+      "duration_ms": 0
+    }
+  },
+  {
+    "expected": "context_limit",
+    "settings": {
+      "CONTEXT_WINDOW": 7100
+    },
+    "real": false,
+    "wall_ms": 0,
+    "matched": true,
+    "changed_rows": 0,
+    "trace": {
+      "run_id": "8687c546bfac4d6cb06025a57e2e3906",
+      "tools": [],
+      "errors": [
+        "context_limit"
+      ],
+      "doc_mode": "full_context",
+      "finish_reason": "context_limit",
+      "llm_calls": 0,
+      "tool_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "peak_prompt_tokens": 0,
+      "duration_ms": 0
+    }
+  },
+  {
+    "expected": "time_limit",
+    "settings": {
+      "RUN_TIMEOUT": 0.1
+    },
+    "real": false,
+    "wall_ms": 113,
+    "matched": true,
+    "changed_rows": 0,
+    "trace": {
+      "run_id": "6698ba8eeafc44d6832c289231ecc585",
+      "tools": [],
+      "errors": [
+        "time_limit"
+      ],
+      "doc_mode": "full_context",
+      "finish_reason": "time_limit",
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "peak_prompt_tokens": 0,
+      "duration_ms": 112
+    }
+  },
+  {
+    "expected": "llm_limit",
+    "settings": {
+      "MAX_LLM_CALLS": 1
+    },
+    "real": true,
+    "wall_ms": 1486,
+    "matched": true,
+    "changed_rows": 0,
+    "trace": {
+      "run_id": "74ac3279f0e04ce6b99c6f1adc7170dd",
+      "tools": [
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "paid"
+          }
+        }
+      ],
+      "errors": [
+        "llm_limit"
+      ],
+      "doc_mode": "full_context",
+      "finish_reason": "llm_limit",
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "prompt_tokens": 3190,
+      "completion_tokens": 58,
+      "total_tokens": 3248,
+      "peak_prompt_tokens": 3190,
+      "duration_ms": 1485
+    }
+  },
+  {
+    "expected": "tool_limit",
+    "settings": {
+      "MAX_TOOL_CALLS": 0
+    },
+    "real": true,
+    "wall_ms": 1146,
+    "matched": true,
+    "changed_rows": 0,
+    "trace": {
+      "run_id": "e67f4e4391de441fb4a1ac707390ba16",
+      "tools": [],
+      "errors": [
+        "tool_limit"
+      ],
+      "doc_mode": "full_context",
+      "finish_reason": "tool_limit",
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 3190,
+      "completion_tokens": 60,
+      "total_tokens": 3250,
+      "peak_prompt_tokens": 3190,
+      "duration_ms": 1145
+    }
+  },
+  {
+    "expected": "generation_limit",
+    "settings": {
+      "MAX_TOKENS": 4
+    },
+    "real": true,
+    "wall_ms": 996,
+    "matched": true,
+    "changed_rows": 0,
+    "trace": {
+      "run_id": "d007897a842b4a0d8fa4303c5cff6cf5",
+      "tools": [],
+      "errors": [
+        "generation_limit"
+      ],
+      "doc_mode": "full_context",
+      "finish_reason": "generation_limit",
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 3176,
+      "completion_tokens": 4,
+      "total_tokens": 3180,
+      "peak_prompt_tokens": 3176,
+      "duration_ms": 996
+    }
+  },
+  {
+    "expected": "time_limit",
+    "settings": {
+      "RUN_TIMEOUT": 0.25
+    },
+    "real": true,
+    "wall_ms": 254,
+    "matched": true,
+    "changed_rows": 0,
+    "trace": {
+      "run_id": "8f7c89f7e727419e892048c5e9a2d99b",
+      "tools": [],
+      "errors": [
+        "time_limit"
+      ],
+      "doc_mode": "full_context",
+      "finish_reason": "time_limit",
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "peak_prompt_tokens": 0,
+      "duration_ms": 254
+    }
+  }
+]

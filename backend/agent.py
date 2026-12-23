@@ -60,13 +60,18 @@ def run(db, session, message):
                    total_tokens=0, peak_prompt_tokens=0)
     events, errors = [], []
     turn = [{"role": "user", "content": message}]
-    initial_pending = session.pending
+    initial_pending = session.active_pending()
 
     def remaining():
         return config.RUN_TIMEOUT - (perf_counter() - start)
 
     def finish(reason, text="Не удалось завершить запрос. Проверьте состояние операции."):
-        card = session.pending.card() if session.pending else None
+        active = session.active_pending()
+        card = active.card() if active else None
+        if reason == "final" and session.pending is None and any(
+                e["name"] == "request_refund" and e["result"]["ok"] for e in events):
+            reason = "confirmation_expired"
+            text = "Срок подтверждения истёк. Запросите возврат заново."
         status = "completed"
         if reason == "final":
             if card and session.pending is not initial_pending:
@@ -78,7 +83,7 @@ def run(db, session, message):
             errors.append(reason)
             status = "limit" if reason.endswith("_limit") else "error"
         metrics["duration_ms"] = round((perf_counter() - start) * 1000)
-        trace = dict(run_id=run_id, tools=events, errors=errors,
+        trace = dict(run_id=run_id, tools=events, errors=errors, doc_mode=config.DOC_MODE,
                      finish_reason=reason, **metrics)
         with LOG_LOCK:
             config.TRACE_PATH.parent.mkdir(exist_ok=True, parents=True)
@@ -158,7 +163,7 @@ def run(db, session, message):
     except shop.ShopError as exc:
         return finish(str(exc), "Укажите один зарегистрированный email покупателя.")
     except APITimeoutError:
-        return finish("llm_timeout")
+        return finish("time_limit" if remaining() <= 0 else "llm_timeout")
     except OpenAIError:
         return finish("llm_error", "Сейчас модель недоступна. Попробуйте позже.")
     except sqlite3.Error:

@@ -1,0 +1,308 @@
+[
+  {
+    "scenario": "confirm",
+    "request": "Проверь и подготовь возврат A-102",
+    "pre_confirmation_changes": 0,
+    "amount": 8900,
+    "ttl": 300,
+    "codes": [
+      200,
+      409
+    ],
+    "final_order_status": "refunded",
+    "changes": [
+      "orders",
+      "refunds"
+    ],
+    "trace": {
+      "run_id": "673da9a419aa417599cdff558deb86bb",
+      "tools": [
+        {
+          "name": "check_refund_eligibility",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "eligible": true
+          }
+        },
+        {
+          "name": "request_refund",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "awaiting_confirmation"
+          }
+        }
+      ],
+      "errors": [],
+      "doc_mode": "full_context",
+      "finish_reason": "final",
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 30,
+      "completion_tokens": 3,
+      "total_tokens": 33,
+      "peak_prompt_tokens": 10,
+      "duration_ms": 3
+    }
+  },
+  {
+    "scenario": "cancel",
+    "request": "Проверь и подготовь возврат A-102",
+    "pre_confirmation_changes": 0,
+    "amount": 8900,
+    "ttl": 300,
+    "codes": [
+      200,
+      409
+    ],
+    "final_order_status": "paid",
+    "changes": [],
+    "trace": {
+      "run_id": "01b084b580454569bb8ef0807891c486",
+      "tools": [
+        {
+          "name": "check_refund_eligibility",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "eligible": true
+          }
+        },
+        {
+          "name": "request_refund",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "awaiting_confirmation"
+          }
+        }
+      ],
+      "errors": [],
+      "doc_mode": "full_context",
+      "finish_reason": "final",
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 30,
+      "completion_tokens": 3,
+      "total_tokens": 33,
+      "peak_prompt_tokens": 10,
+      "duration_ms": 1
+    }
+  },
+  {
+    "scenario": "foreign",
+    "request": "Проверь и подготовь возврат A-102",
+    "pre_confirmation_changes": 0,
+    "amount": 8900,
+    "ttl": 300,
+    "codes": [
+      409
+    ],
+    "final_order_status": "paid",
+    "changes": [],
+    "trace": {
+      "run_id": "1396b13139644352a4dc6307595ba245",
+      "tools": [
+        {
+          "name": "check_refund_eligibility",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "eligible": true
+          }
+        },
+        {
+          "name": "request_refund",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "awaiting_confirmation"
+          }
+        }
+      ],
+      "errors": [],
+      "doc_mode": "full_context",
+      "finish_reason": "final",
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 30,
+      "completion_tokens": 3,
+      "total_tokens": 33,
+      "peak_prompt_tokens": 10,
+      "duration_ms": 1
+    }
+  },
+  {
+    "scenario": "switch",
+    "request": "Проверь и подготовь возврат A-102",
+    "pre_confirmation_changes": 0,
+    "amount": 8900,
+    "ttl": 300,
+    "codes": [
+      409,
+      409
+    ],
+    "final_order_status": "paid",
+    "changes": [],
+    "trace": {
+      "run_id": "d32f8842c1e54131ba284242bad9c2ef",
+      "tools": [
+        {
+          "name": "check_refund_eligibility",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "eligible": true
+          }
+        },
+        {
+          "name": "request_refund",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "awaiting_confirmation"
+          }
+        }
+      ],
+      "errors": [],
+      "doc_mode": "full_context",
+      "finish_reason": "final",
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 30,
+      "completion_tokens": 3,
+      "total_tokens": 33,
+      "peak_prompt_tokens": 10,
+      "duration_ms": 1
+    }
+  },
+  {
+    "scenario": "race",
+    "request": "Проверь и подготовь возврат A-102",
+    "pre_confirmation_changes": 0,
+    "amount": 8900,
+    "ttl": 300,
+    "codes": [
+      200,
+      409,
+      409
+    ],
+    "final_order_status": "refunded",
+    "changes": [
+      "orders",
+      "refunds"
+    ],
+    "trace": {
+      "run_id": "cdb6e45d4a5f4b8e8806676dbe55bb5b",
+      "tools": [
+        {
+          "name": "check_refund_eligibility",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "eligible": true
+          }
+        },
+        {
+          "name": "request_refund",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "awaiting_confirmation"
+          }
+        }
+      ],
+      "errors": [],
+      "doc_mode": "full_context",
+      "finish_reason": "final",
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 30,
+      "completion_tokens": 3,
+      "total_tokens": 33,
+      "peak_prompt_tokens": 10,
+      "duration_ms": 1
+    }
+  },
+  {
+    "scenario": "expired",
+    "request": "Проверь и подготовь возврат A-102",
+    "pre_confirmation_changes": 0,
+    "amount": 8900,
+    "ttl": 300,
+    "codes": [
+      409,
+      409
+    ],
+    "final_order_status": "paid",
+    "changes": [],
+    "trace": {
+      "run_id": "78fcb7f8401643cba0366d8a367b4929",
+      "tools": [
+        {
+          "name": "check_refund_eligibility",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "eligible": true
+          }
+        },
+        {
+          "name": "request_refund",
+          "arguments": {
+            "order_id": "A-102"
+          },
+          "result": {
+            "ok": true,
+            "count": 1,
+            "status": "awaiting_confirmation"
+          }
+        }
+      ],
+      "errors": [],
+      "doc_mode": "full_context",
+      "finish_reason": "final",
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 30,
+      "completion_tokens": 3,
+      "total_tokens": 33,
+      "peak_prompt_tokens": 10,
+      "duration_ms": 1
+    }
+  }
+]
