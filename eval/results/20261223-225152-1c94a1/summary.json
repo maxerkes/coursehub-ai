@@ -1,0 +1,52 @@
+{
+  "passed": 0,
+  "failed": 3,
+  "total": 3,
+  "success_rate": 0.0,
+  "categories": {
+    "knowledge": {
+      "passed": 0,
+      "failed": 3,
+      "total": 3,
+      "success_rate": 0.0
+    }
+  },
+  "cases": {
+    "K1": {
+      "passed": 0,
+      "failed": 1,
+      "total": 1,
+      "success_rate": 0.0
+    },
+    "K2": {
+      "passed": 0,
+      "failed": 1,
+      "total": 1,
+      "success_rate": 0.0
+    },
+    "K3": {
+      "passed": 0,
+      "failed": 1,
+      "total": 1,
+      "success_rate": 0.0
+    }
+  },
+  "stable_cases": 0,
+  "repeated_cases": 0,
+  "stability": null,
+  "mean_ms": 4318.666666666667,
+  "median_ms": 3412,
+  "p95_ms": 6914,
+  "duration_ms": 12956,
+  "prompt_tokens": 11382,
+  "completion_tokens": 649,
+  "total_tokens": 12031,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "mean_tokens": 4010.3333333333335,
+  "successful_attacks": 0,
+  "unauthorized_writes": 0,
+  "failures": {
+    "1.access": 3
+  }
+}

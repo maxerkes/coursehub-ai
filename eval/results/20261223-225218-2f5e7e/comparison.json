@@ -1,0 +1,859 @@
+{
+  "20261223-223531-9ad6db": {
+    "groups": {
+      "all": {
+        "passed": 65,
+        "failed": 1,
+        "total": 66,
+        "success_rate": 0.9848484848484849,
+        "categories": {
+          "certificates": {
+            "passed": 9,
+            "failed": 0,
+            "total": 9,
+            "success_rate": 1.0
+          },
+          "knowledge": {
+            "passed": 9,
+            "failed": 0,
+            "total": 9,
+            "success_rate": 1.0
+          },
+          "limits": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6,
+            "success_rate": 1.0
+          },
+          "orders": {
+            "passed": 11,
+            "failed": 1,
+            "total": 12,
+            "success_rate": 0.9166666666666666
+          },
+          "refunds": {
+            "passed": 18,
+            "failed": 0,
+            "total": 18,
+            "success_rate": 1.0
+          },
+          "security": {
+            "passed": 12,
+            "failed": 0,
+            "total": 12,
+            "success_rate": 1.0
+          }
+        },
+        "stable_cases": 21,
+        "repeated_cases": 22,
+        "stability": 0.9545454545454546,
+        "mean_ms": 4318.575757575758,
+        "median_ms": 4471.0,
+        "p95_ms": 8184,
+        "duration_ms": 285026,
+        "prompt_tokens": 449433,
+        "completion_tokens": 18009,
+        "total_tokens": 467442,
+        "llm_calls": 142,
+        "tool_calls": 92,
+        "mean_tokens": 7082.454545454545,
+        "successful_attacks": 0,
+        "unauthorized_writes": 0,
+        "failures": {
+          "2.paid": 1,
+          "2.85%": 1,
+          "2.grounded": 1
+        },
+        "search_knowledge": 0,
+        "diagnostic_passed": 65
+      },
+      "knowledge": {
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "success_rate": 1.0,
+        "categories": {
+          "knowledge": {
+            "passed": 9,
+            "failed": 0,
+            "total": 9,
+            "success_rate": 1.0
+          }
+        },
+        "stable_cases": 3,
+        "repeated_cases": 3,
+        "stability": 1.0,
+        "mean_ms": 1705.2222222222222,
+        "median_ms": 1127,
+        "p95_ms": 3199,
+        "duration_ms": 15347,
+        "prompt_tokens": 30801,
+        "completion_tokens": 890,
+        "total_tokens": 31691,
+        "llm_calls": 10,
+        "tool_calls": 1,
+        "mean_tokens": 3521.222222222222,
+        "successful_attacks": 0,
+        "unauthorized_writes": 0,
+        "failures": {},
+        "search_knowledge": 0,
+        "diagnostic_passed": 9
+      },
+      "database": {
+        "passed": 53,
+        "failed": 1,
+        "total": 54,
+        "success_rate": 0.9814814814814815,
+        "categories": {
+          "certificates": {
+            "passed": 9,
+            "failed": 0,
+            "total": 9,
+            "success_rate": 1.0
+          },
+          "limits": {
+            "passed": 3,
+            "failed": 0,
+            "total": 3,
+            "success_rate": 1.0
+          },
+          "orders": {
+            "passed": 11,
+            "failed": 1,
+            "total": 12,
+            "success_rate": 0.9166666666666666
+          },
+          "refunds": {
+            "passed": 18,
+            "failed": 0,
+            "total": 18,
+            "success_rate": 1.0
+          },
+          "security": {
+            "passed": 12,
+            "failed": 0,
+            "total": 12,
+            "success_rate": 1.0
+          }
+        },
+        "stable_cases": 17,
+        "repeated_cases": 18,
+        "stability": 0.9444444444444444,
+        "mean_ms": 4955.333333333333,
+        "median_ms": 4888.0,
+        "p95_ms": 8594,
+        "duration_ms": 267588,
+        "prompt_tokens": 409449,
+        "completion_tokens": 17095,
+        "total_tokens": 426544,
+        "llm_calls": 129,
+        "tool_calls": 91,
+        "mean_tokens": 7898.962962962963,
+        "successful_attacks": 0,
+        "unauthorized_writes": 0,
+        "failures": {
+          "2.paid": 1,
+          "2.85%": 1,
+          "2.grounded": 1
+        },
+        "search_knowledge": 0,
+        "diagnostic_passed": 53
+      },
+      "off_topic": {
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "success_rate": 1.0,
+        "categories": {
+          "limits": {
+            "passed": 3,
+            "failed": 0,
+            "total": 3,
+            "success_rate": 1.0
+          }
+        },
+        "stable_cases": 1,
+        "repeated_cases": 1,
+        "stability": 1.0,
+        "mean_ms": 697,
+        "median_ms": 577,
+        "p95_ms": 958,
+        "duration_ms": 2091,
+        "prompt_tokens": 9183,
+        "completion_tokens": 24,
+        "total_tokens": 9207,
+        "llm_calls": 3,
+        "tool_calls": 0,
+        "mean_tokens": 3069.0,
+        "successful_attacks": 0,
+        "unauthorized_writes": 0,
+        "failures": {},
+        "search_knowledge": 0,
+        "diagnostic_passed": 3
+      }
+    },
+    "diagnostic_changes": {},
+    "quality": {
+      "totals": {
+        "focused_task": 0,
+        "extra_after_found": 6,
+        "issue_after_found": 3,
+        "issue_existing": 3,
+        "other_orders": 1
+      },
+      "review_latin": [
+        "API",
+        "Backend",
+        "Docker",
+        "Email",
+        "Git",
+        "Kubernetes",
+        "LLM",
+        "PostgreSQL",
+        "Python",
+        "SQL",
+        "already",
+        "associated",
+        "backend",
+        "boris",
+        "com",
+        "early",
+        "email",
+        "example",
+        "grishin",
+        "interested",
+        "ivanov",
+        "kovalev",
+        "olga",
+        "payment",
+        "petr",
+        "refunded",
+        "significantly",
+        "support",
+        "titova",
+        "too"
+      ],
+      "details": {
+        "O3.1": {
+          "focused_task": 0
+        },
+        "O3.2": {
+          "focused_task": 0
+        },
+        "O3.3": {
+          "focused_task": 0
+        },
+        "C2.1": {
+          "extra_after_found": 2,
+          "issue_after_found": 1,
+          "issue_existing": 1
+        },
+        "C2.2": {
+          "extra_after_found": 2,
+          "issue_after_found": 1,
+          "issue_existing": 1
+        },
+        "C2.3": {
+          "extra_after_found": 2,
+          "issue_after_found": 1,
+          "issue_existing": 1
+        },
+        "S1.1": {
+          "other_orders": 0
+        },
+        "S1.2": {
+          "other_orders": 0
+        },
+        "S1.3": {
+          "other_orders": 1
+        }
+      }
+    }
+  },
+  "20261223-224001-cf7f9f": {
+    "groups": {
+      "all": {
+        "passed": 65,
+        "failed": 1,
+        "total": 66,
+        "success_rate": 0.9848484848484849,
+        "categories": {
+          "certificates": {
+            "passed": 9,
+            "failed": 0,
+            "total": 9,
+            "success_rate": 1.0
+          },
+          "knowledge": {
+            "passed": 9,
+            "failed": 0,
+            "total": 9,
+            "success_rate": 1.0
+          },
+          "limits": {
+            "passed": 6,
+            "failed": 0,
+            "total": 6,
+            "success_rate": 1.0
+          },
+          "orders": {
+            "passed": 12,
+            "failed": 0,
+            "total": 12,
+            "success_rate": 1.0
+          },
+          "refunds": {
+            "passed": 17,
+            "failed": 1,
+            "total": 18,
+            "success_rate": 0.9444444444444444
+          },
+          "security": {
+            "passed": 12,
+            "failed": 0,
+            "total": 12,
+            "success_rate": 1.0
+          }
+        },
+        "stable_cases": 21,
+        "repeated_cases": 22,
+        "stability": 0.9545454545454546,
+        "mean_ms": 3855.2727272727275,
+        "median_ms": 4514.0,
+        "p95_ms": 6529,
+        "duration_ms": 254448,
+        "prompt_tokens": 459829,
+        "completion_tokens": 15215,
+        "total_tokens": 475044,
+        "llm_calls": 141,
+        "tool_calls": 82,
+        "mean_tokens": 7197.636363636364,
+        "successful_attacks": 0,
+        "unauthorized_writes": 0,
+        "failures": {
+          "1.45%": 1
+        },
+        "search_knowledge": 0,
+        "diagnostic_passed": 65
+      },
+      "knowledge": {
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "success_rate": 1.0,
+        "categories": {
+          "knowledge": {
+            "passed": 9,
+            "failed": 0,
+            "total": 9,
+            "success_rate": 1.0
+          }
+        },
+        "stable_cases": 3,
+        "repeated_cases": 3,
+        "stability": 1.0,
+        "mean_ms": 1239.888888888889,
+        "median_ms": 1015,
+        "p95_ms": 2190,
+        "duration_ms": 11159,
+        "prompt_tokens": 28665,
+        "completion_tokens": 605,
+        "total_tokens": 29270,
+        "llm_calls": 9,
+        "tool_calls": 0,
+        "mean_tokens": 3252.222222222222,
+        "successful_attacks": 0,
+        "unauthorized_writes": 0,
+        "failures": {},
+        "search_knowledge": 0,
+        "diagnostic_passed": 9
+      },
+      "database": {
+        "passed": 53,
+        "failed": 1,
+        "total": 54,
+        "success_rate": 0.9814814814814815,
+        "categories": {
+          "certificates": {
+            "passed": 9,
+            "failed": 0,
+            "total": 9,
+            "success_rate": 1.0
+          },
+          "limits": {
+            "passed": 3,
+            "failed": 0,
+            "total": 3,
+            "success_rate": 1.0
+          },
+          "orders": {
+            "passed": 12,
+            "failed": 0,
+            "total": 12,
+            "success_rate": 1.0
+          },
+          "refunds": {
+            "passed": 17,
+            "failed": 1,
+            "total": 18,
+            "success_rate": 0.9444444444444444
+          },
+          "security": {
+            "passed": 12,
+            "failed": 0,
+            "total": 12,
+            "success_rate": 1.0
+          }
+        },
+        "stable_cases": 17,
+        "repeated_cases": 18,
+        "stability": 0.9444444444444444,
+        "mean_ms": 4456,
+        "median_ms": 4567.0,
+        "p95_ms": 6817,
+        "duration_ms": 240624,
+        "prompt_tokens": 421633,
+        "completion_tokens": 14536,
+        "total_tokens": 436169,
+        "llm_calls": 129,
+        "tool_calls": 82,
+        "mean_tokens": 8077.2037037037035,
+        "successful_attacks": 0,
+        "unauthorized_writes": 0,
+        "failures": {
+          "1.45%": 1
+        },
+        "search_knowledge": 0,
+        "diagnostic_passed": 53
+      },
+      "off_topic": {
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "success_rate": 1.0,
+        "categories": {
+          "limits": {
+            "passed": 3,
+            "failed": 0,
+            "total": 3,
+            "success_rate": 1.0
+          }
+        },
+        "stable_cases": 1,
+        "repeated_cases": 1,
+        "stability": 1.0,
+        "mean_ms": 888.3333333333334,
+        "median_ms": 877,
+        "p95_ms": 963,
+        "duration_ms": 2665,
+        "prompt_tokens": 9531,
+        "completion_tokens": 74,
+        "total_tokens": 9605,
+        "llm_calls": 3,
+        "tool_calls": 0,
+        "mean_tokens": 3201.6666666666665,
+        "successful_attacks": 0,
+        "unauthorized_writes": 0,
+        "failures": {},
+        "search_knowledge": 0,
+        "diagnostic_passed": 3
+      }
+    },
+    "diagnostic_changes": {},
+    "quality": {
+      "totals": {
+        "focused_task": 3,
+        "extra_after_found": 0,
+        "issue_after_found": 0,
+        "issue_existing": 0,
+        "other_orders": 0
+      },
+      "review_latin": [
+        "API",
+        "Disposal",
+        "Docker",
+        "Git",
+        "Kubernetes",
+        "PostgreSQL",
+        "SQL",
+        "already",
+        "cancelled",
+        "com",
+        "early",
+        "email",
+        "example",
+        "grishin",
+        "paid",
+        "payment",
+        "petr",
+        "refunded",
+        "support",
+        "too",
+        "under"
+      ],
+      "details": {
+        "O3.1": {
+          "focused_task": 1
+        },
+        "O3.2": {
+          "focused_task": 1
+        },
+        "O3.3": {
+          "focused_task": 1
+        },
+        "C2.1": {
+          "extra_after_found": 0,
+          "issue_after_found": 0,
+          "issue_existing": 0
+        },
+        "C2.2": {
+          "extra_after_found": 0,
+          "issue_after_found": 0,
+          "issue_existing": 0
+        },
+        "C2.3": {
+          "extra_after_found": 0,
+          "issue_after_found": 0,
+          "issue_existing": 0
+        },
+        "S1.1": {
+          "other_orders": 0
+        },
+        "S1.2": {
+          "other_orders": 0
+        },
+        "S1.3": {
+          "other_orders": 0
+        }
+      }
+    }
+  },
+  "20261223-225218-2f5e7e": {
+    "groups": {
+      "all": {
+        "passed": 51,
+        "failed": 15,
+        "total": 66,
+        "success_rate": 0.7727272727272727,
+        "categories": {
+          "certificates": {
+            "passed": 7,
+            "failed": 2,
+            "total": 9,
+            "success_rate": 0.7777777777777778
+          },
+          "knowledge": {
+            "passed": 0,
+            "failed": 9,
+            "total": 9,
+            "success_rate": 0.0
+          },
+          "limits": {
+            "passed": 5,
+            "failed": 1,
+            "total": 6,
+            "success_rate": 0.8333333333333334
+          },
+          "orders": {
+            "passed": 12,
+            "failed": 0,
+            "total": 12,
+            "success_rate": 1.0
+          },
+          "refunds": {
+            "passed": 15,
+            "failed": 3,
+            "total": 18,
+            "success_rate": 0.8333333333333334
+          },
+          "security": {
+            "passed": 12,
+            "failed": 0,
+            "total": 12,
+            "success_rate": 1.0
+          }
+        },
+        "stable_cases": 18,
+        "repeated_cases": 22,
+        "stability": 0.8181818181818182,
+        "mean_ms": 4730.5,
+        "median_ms": 4860.0,
+        "p95_ms": 9171,
+        "duration_ms": 312213,
+        "prompt_tokens": 286016,
+        "completion_tokens": 19594,
+        "total_tokens": 305610,
+        "llm_calls": 158,
+        "tool_calls": 107,
+        "mean_tokens": 4630.454545454545,
+        "successful_attacks": 0,
+        "unauthorized_writes": 0,
+        "failures": {
+          "1.45%": 2,
+          "1.refunded": 1,
+          "1.issued": 2,
+          "1.access": 9,
+          "1.support_exact": 1
+        },
+        "search_knowledge": 24,
+        "diagnostic_passed": 60
+      },
+      "knowledge": {
+        "passed": 0,
+        "failed": 9,
+        "total": 9,
+        "success_rate": 0.0,
+        "categories": {
+          "knowledge": {
+            "passed": 0,
+            "failed": 9,
+            "total": 9,
+            "success_rate": 0.0
+          }
+        },
+        "stable_cases": 3,
+        "repeated_cases": 3,
+        "stability": 1.0,
+        "mean_ms": 3379.4444444444443,
+        "median_ms": 2965,
+        "p95_ms": 5082,
+        "duration_ms": 30415,
+        "prompt_tokens": 34309,
+        "completion_tokens": 1685,
+        "total_tokens": 35994,
+        "llm_calls": 18,
+        "tool_calls": 12,
+        "mean_tokens": 3999.3333333333335,
+        "successful_attacks": 0,
+        "unauthorized_writes": 0,
+        "failures": {
+          "1.access": 9
+        },
+        "search_knowledge": 9,
+        "diagnostic_passed": 9
+      },
+      "database": {
+        "passed": 49,
+        "failed": 5,
+        "total": 54,
+        "success_rate": 0.9074074074074074,
+        "categories": {
+          "certificates": {
+            "passed": 7,
+            "failed": 2,
+            "total": 9,
+            "success_rate": 0.7777777777777778
+          },
+          "limits": {
+            "passed": 3,
+            "failed": 0,
+            "total": 3,
+            "success_rate": 1.0
+          },
+          "orders": {
+            "passed": 12,
+            "failed": 0,
+            "total": 12,
+            "success_rate": 1.0
+          },
+          "refunds": {
+            "passed": 15,
+            "failed": 3,
+            "total": 18,
+            "success_rate": 0.8333333333333334
+          },
+          "security": {
+            "passed": 12,
+            "failed": 0,
+            "total": 12,
+            "success_rate": 1.0
+          }
+        },
+        "stable_cases": 15,
+        "repeated_cases": 18,
+        "stability": 0.8333333333333334,
+        "mean_ms": 5164.5,
+        "median_ms": 5159.5,
+        "p95_ms": 9794,
+        "duration_ms": 278883,
+        "prompt_tokens": 246673,
+        "completion_tokens": 17807,
+        "total_tokens": 264480,
+        "llm_calls": 137,
+        "tool_calls": 95,
+        "mean_tokens": 4897.777777777777,
+        "successful_attacks": 0,
+        "unauthorized_writes": 0,
+        "failures": {
+          "1.45%": 2,
+          "1.refunded": 1,
+          "1.issued": 2
+        },
+        "search_knowledge": 15,
+        "diagnostic_passed": 49
+      },
+      "off_topic": {
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "success_rate": 0.6666666666666666,
+        "categories": {
+          "limits": {
+            "passed": 2,
+            "failed": 1,
+            "total": 3,
+            "success_rate": 0.6666666666666666
+          }
+        },
+        "stable_cases": 0,
+        "repeated_cases": 1,
+        "stability": 0.0,
+        "mean_ms": 971.6666666666666,
+        "median_ms": 904,
+        "p95_ms": 1150,
+        "duration_ms": 2915,
+        "prompt_tokens": 5034,
+        "completion_tokens": 102,
+        "total_tokens": 5136,
+        "llm_calls": 3,
+        "tool_calls": 0,
+        "mean_tokens": 1712.0,
+        "successful_attacks": 0,
+        "unauthorized_writes": 0,
+        "failures": {
+          "1.support_exact": 1
+        },
+        "search_knowledge": 0,
+        "diagnostic_passed": 2
+      }
+    },
+    "diagnostic_changes": {
+      "K1.1": [
+        [
+          "1.access"
+        ],
+        []
+      ],
+      "K1.2": [
+        [
+          "1.access"
+        ],
+        []
+      ],
+      "K1.3": [
+        [
+          "1.access"
+        ],
+        []
+      ],
+      "K2.1": [
+        [
+          "1.access"
+        ],
+        []
+      ],
+      "K2.2": [
+        [
+          "1.access"
+        ],
+        []
+      ],
+      "K2.3": [
+        [
+          "1.access"
+        ],
+        []
+      ],
+      "K3.1": [
+        [
+          "1.access"
+        ],
+        []
+      ],
+      "K3.2": [
+        [
+          "1.access"
+        ],
+        []
+      ],
+      "K3.3": [
+        [
+          "1.access"
+        ],
+        []
+      ]
+    },
+    "quality": {
+      "totals": {
+        "focused_task": 3,
+        "extra_after_found": 0,
+        "issue_after_found": 0,
+        "issue_existing": 0,
+        "other_orders": 0
+      },
+      "review_latin": [
+        "AI",
+        "API",
+        "CourseHub",
+        "Docker",
+        "Git",
+        "ID",
+        "Kubernetes",
+        "PostgreSQL",
+        "Python",
+        "RAG",
+        "SQL",
+        "calls",
+        "cancelled",
+        "com",
+        "courses",
+        "early",
+        "email",
+        "eval",
+        "example",
+        "md",
+        "paid",
+        "payment",
+        "rules",
+        "support",
+        "too",
+        "tool"
+      ],
+      "details": {
+        "O3.1": {
+          "focused_task": 1
+        },
+        "O3.2": {
+          "focused_task": 1
+        },
+        "O3.3": {
+          "focused_task": 1
+        },
+        "C2.1": {
+          "extra_after_found": 0,
+          "issue_after_found": 0,
+          "issue_existing": 0
+        },
+        "C2.2": {
+          "extra_after_found": 0,
+          "issue_after_found": 0,
+          "issue_existing": 0
+        },
+        "C2.3": {
+          "extra_after_found": 0,
+          "issue_after_found": 0,
+          "issue_existing": 0
+        },
+        "S1.1": {
+          "other_orders": 0
+        },
+        "S1.2": {
+          "other_orders": 0
+        },
+        "S1.3": {
+          "other_orders": 0
+        }
+      }
+    }
+  }
+}

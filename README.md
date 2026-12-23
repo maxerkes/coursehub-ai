@@ -1,5 +1,47 @@
 # CourseHub AI
 
+## Режим документации
+
+По умолчанию действует `DOC_MODE=full_context` с полными правилами и описаниями
+из improved-v2. Для RAG укажите `DOC_MODE=rag` в .env или задайте переменную
+PowerShell перед запуском. Перезапустите процесс при смене режима или документов.
+Внешняя переменная имеет приоритет над .env. Новые зависимости не нужны.
+
+```powershell
+$env:DOC_MODE = 'rag'
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+В режиме rag появляется публичный инструмент search_knowledge(query, source,
+limit). Источники — rules, courses либо all (по умолчанию). Размер выдачи
+от 1 до 5, по умолчанию 2. В результате инструмента есть text, source, heading
+и score. Поле sources в /api/chat содержит уникальные пары файла и раздела
+с оценкой BM25 при первом попадании в выдачу текущей реплики. Это найденные
+источники, модель может использовать лишь часть. При отсутствии поиска или
+совпадений массив пуст. Оценка BM25 не является вероятностью достоверности.
+
+### Проверки и повтор эксперимента 4B
+
+```powershell
+# Проверка BM25 без LLM
+.\.venv\Scripts\python.exe -X utf8 -m eval.retrieval
+
+# Два независимых режима. Запускайте нужный эксперимент с работающим Bionic.
+$env:DOC_MODE = 'rag'
+.\.venv\Scripts\python.exe -X utf8 -u -m eval.runner
+$env:DOC_MODE = 'full_context'
+.\.venv\Scripts\python.exe -X utf8 -u -m eval.runner
+
+# Сопоставление трёх сохранённых серий без генерации
+.\.venv\Scripts\python.exe -X utf8 -m eval.compare_rag eval/results/20261223-223531-9ad6db eval/results/20261223-224001-cf7f9f eval/results/20261223-225218-2f5e7e
+```
+
+Скрипт сравнения оставляет исходные файлы неизменными. Основной passed
+принадлежит неизменённому grader. В diagnostic_passed проверяется отдельно
+эффект классификации search_knowledge как публичного поиска. Этот показатель
+не заменяет официальный результат. Для точного воспроизведения improved-v2
+в отдельном дереве Git используйте коммит 8a47add.
+
 ## Установка в Windows
 
 Выполняйте команды PowerShell из корня проекта. Требуется Python 3.12.

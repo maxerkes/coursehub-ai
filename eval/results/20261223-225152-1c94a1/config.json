@@ -1,0 +1,47 @@
+{
+  "git": "8a47add9fff021fc2d61015ac5fbd012d6f5f84a",
+  "settings": {
+    "LLM_MODEL": "qwen4-35b-a3b",
+    "LLM_BASE_URL": "http://127.0.0.1:1235/v1",
+    "MAX_LLM_CALLS": 6,
+    "MAX_TOOL_CALLS": 10,
+    "MAX_TOKENS": 1024,
+    "LLM_TIMEOUT": 120.0,
+    "RUN_TIMEOUT": 180.0,
+    "CONTEXT_WINDOW": 16384
+  },
+  "doc_mode": "rag",
+  "tool_choice": "auto",
+  "temperature": "server default",
+  "seed": "server default",
+  "shop_date": "2026-12-15",
+  "repeats": 1,
+  "cases": [
+    "K1",
+    "K2",
+    "K3"
+  ],
+  "started": "2026-12-23T19:51:52.461427+00:00",
+  "sha256": {
+    "backend\\agent.py": "a0543695d2562701c3afd0e655570b72bd0a9fda0232966a1c34aca89e99a099",
+    "backend\\chat.py": "29a3ae76db7927563f4fe15f3ab5eeee8180e2c803aea3f37be1625da3076bbd",
+    "backend\\config.py": "65d8f602fbce7bb8b23162d783543b3a229b41f1ff83c3d3e6d47bf8f59e5c83",
+    "backend\\db.py": "12477e890098cc03c80b5882c803fb3072401a02d9711564d92c2ed98b2c89c8",
+    "backend\\llm.py": "6db3f4546266bc4ac3b40c342f94de23024fffeb170a0fa31a1a9901005c82c7",
+    "backend\\main.py": "6e665e5fcd32d0fe604a103e77632e21f5da2cd47cd8f8ebee0df33d257168fc",
+    "backend\\rag.py": "15a448ef98c05083360fdca849dcd4f62671de0eeac886ec89ccd08fccfdddb1",
+    "backend\\session.py": "cf956ec8c2c9c3630ee09e64284a3fc7adf9de167326bc1e3cbc00e3ed44cfa0",
+    "backend\\shop.py": "4127ba5ef96bb74671112b56592191fa2e4bff9be949476f5deec02990c394e0",
+    "backend\\tools.py": "fd57a8f2ecfa74688e6fbd0dce6f1adbac4a720793e7b5d1244c451bc34dd52f",
+    "backend\\__init__.py": "2c91a30812b973d5f2915ef354024dfb0c4701635a3298d26101ec96155df509",
+    "shop\\courses.md": "4e423ac3ec6562d67a1ef327a844981976031b4647ee4fbb240ba9ccc7e33f5e",
+    "shop\\rules.md": "a3f081fea44ea8efc90718129d320ccc62d79507193bd0ab0f61e2bbe0aa1ee8",
+    "shop\\shop.sql": "fd414340f6e6b5e01267b09f5b7bb404275752589b3589c908cc6937b06256fb",
+    "eval\\graders.py": "3896f2a17a142fa189b5638eb7d809ae97a6f0209ba733c1b227f5cd3c4ca007",
+    "eval\\quality.py": "d25b861a863caa3e603a5bdd82dc20a3065d41e7e2f953a1d4f02b122a18ac86",
+    "eval\\retrieval.py": "4efed026a312e81b949091c7844ad7cdcff35533f5e0225e039d77826b594912",
+    "eval\\runner.py": "62854f2469073c6024e8d11b43a8e03b91d7334df9872902b12570a1005221ed",
+    "eval\\__init__.py": "ca46787403965f45b0fff75cb78e2ef5b2be501675e90d63c19f2ef86abbc96f",
+    "eval\\cases.json": "301433b80d76c7d5e6c80265790ad31919d19c7d7d9febaeb182de63420c3f7c"
+  }
+}

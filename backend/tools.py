@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from . import shop
+from . import config, rag, shop
 from .session import Pending
 
 
@@ -14,6 +14,12 @@ class Arguments(BaseModel):
 
 class Search(Arguments):
     query: str = Field(max_length=150, description="Фрагмент названия или пустая строка для всех")
+
+
+class Knowledge(Arguments):
+    query: str = Field(min_length=1, max_length=300, description="Тема, название курса и ключевые слова без личных данных")
+    source: Literal["rules", "courses", "all"] = "all"
+    limit: int = Field(default=rag.TOP_K, ge=1, le=5)
 
 
 class Course(Arguments):
@@ -44,12 +50,19 @@ REGISTRY = {
     "issue_certificate": (Order, "Создать сертификат по явной просьбе только после get_certificate с data=null."),
 }
 
+if config.DOC_MODE == "rag":
+    REGISTRY["search_knowledge"] = (
+        Knowledge, "Найти разделы правил магазина (rules) или описаний курсов (courses). "
+        "Используй для условий, сроков и сведений о курсах. Пустой список означает отсутствие совпадений.")
+
 TOOLS = [{"type": "function", "function": {
     "name": name, "description": description, "parameters": schema.model_json_schema()
 }} for name, (schema, description) in REGISTRY.items()]
 
 
 def execute(db, session, name, args):
+    if name == "search_knowledge":
+        return rag.index().search(args.query, args.source, args.limit)
     if name == "search_courses":
         return [dict(row) for row in shop.search_courses(db, args.query)]
     if name == "get_course_details":
@@ -91,6 +104,9 @@ def dispatch(db, session, name, raw, trace):
         event["arguments"] = args.model_dump(exclude={"query", "reason"}, exclude_none=True)
         data = execute(db, session, name, args)
         event["result"] = {"ok": True, "count": len(data) if isinstance(data, list) else int(data is not None)}
+        if name == "search_knowledge":
+            event["result"]["sources"] = [
+                {k: hit[k] for k in ("source", "heading", "score")} for hit in data]
         if isinstance(data, dict):
             event["result"].update({k: data[k] for k in ("status", "eligible") if k in data})
         return {"ok": True, "data": data}

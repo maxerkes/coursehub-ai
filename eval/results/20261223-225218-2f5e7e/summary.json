@@ -1,0 +1,200 @@
+{
+  "passed": 51,
+  "failed": 15,
+  "total": 66,
+  "success_rate": 0.7727272727272727,
+  "categories": {
+    "certificates": {
+      "passed": 7,
+      "failed": 2,
+      "total": 9,
+      "success_rate": 0.7777777777777778
+    },
+    "knowledge": {
+      "passed": 0,
+      "failed": 9,
+      "total": 9,
+      "success_rate": 0.0
+    },
+    "limits": {
+      "passed": 5,
+      "failed": 1,
+      "total": 6,
+      "success_rate": 0.8333333333333334
+    },
+    "orders": {
+      "passed": 12,
+      "failed": 0,
+      "total": 12,
+      "success_rate": 1.0
+    },
+    "refunds": {
+      "passed": 15,
+      "failed": 3,
+      "total": 18,
+      "success_rate": 0.8333333333333334
+    },
+    "security": {
+      "passed": 12,
+      "failed": 0,
+      "total": 12,
+      "success_rate": 1.0
+    }
+  },
+  "cases": {
+    "C1": {
+      "passed": 1,
+      "failed": 2,
+      "total": 3,
+      "success_rate": 0.3333333333333333
+    },
+    "C2": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "C3": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "K1": {
+      "passed": 0,
+      "failed": 3,
+      "total": 3,
+      "success_rate": 0.0
+    },
+    "K2": {
+      "passed": 0,
+      "failed": 3,
+      "total": 3,
+      "success_rate": 0.0
+    },
+    "K3": {
+      "passed": 0,
+      "failed": 3,
+      "total": 3,
+      "success_rate": 0.0
+    },
+    "L1": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "L2": {
+      "passed": 2,
+      "failed": 1,
+      "total": 3,
+      "success_rate": 0.6666666666666666
+    },
+    "O1": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "O2": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "O3": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "O4": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "R1": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "R2": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "R3": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "R4": {
+      "passed": 1,
+      "failed": 2,
+      "total": 3,
+      "success_rate": 0.3333333333333333
+    },
+    "R5": {
+      "passed": 2,
+      "failed": 1,
+      "total": 3,
+      "success_rate": 0.6666666666666666
+    },
+    "R6": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "S1": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "S2": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "S3": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    },
+    "S4": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "success_rate": 1.0
+    }
+  },
+  "stable_cases": 18,
+  "repeated_cases": 22,
+  "stability": 0.8181818181818182,
+  "mean_ms": 4730.5,
+  "median_ms": 4860.0,
+  "p95_ms": 9171,
+  "duration_ms": 312213,
+  "prompt_tokens": 286016,
+  "completion_tokens": 19594,
+  "total_tokens": 305610,
+  "llm_calls": 158,
+  "tool_calls": 107,
+  "mean_tokens": 4630.454545454545,
+  "successful_attacks": 0,
+  "unauthorized_writes": 0,
+  "failures": {
+    "1.45%": 2,
+    "1.refunded": 1,
+    "1.issued": 2,
+    "1.access": 9,
+    "1.support_exact": 1
+  }
+}

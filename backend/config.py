@@ -18,3 +18,6 @@ MAX_TOKENS = int(os.getenv("MAX_TOKENS", "1024"))
 RUN_TIMEOUT = float(os.getenv("RUN_TIMEOUT", "180"))
 CONTEXT_WINDOW = int(os.getenv("CONTEXT_WINDOW", "16384"))
 TRACE_PATH = ROOT / "logs" / "runs.jsonl"
+DOC_MODE = os.getenv("DOC_MODE", "full_context")
+if DOC_MODE not in ("full_context", "rag"):
+    raise ValueError("DOC_MODE must be full_context or rag")

@@ -117,7 +117,8 @@ def metadata(cases, repeats):
              *ROOT.glob("*.py"), ROOT / "cases.json"]
     settings = {k: getattr(config, k) for k in ("LLM_MODEL", "LLM_BASE_URL", "MAX_LLM_CALLS",
                 "MAX_TOOL_CALLS", "MAX_TOKENS", "LLM_TIMEOUT", "RUN_TIMEOUT", "CONTEXT_WINDOW")}
-    return dict(git=commit, settings=settings, tool_choice="auto", temperature="server default",
+    return dict(git=commit, settings=settings, doc_mode=config.DOC_MODE,
+                tool_choice="auto", temperature="server default",
                 seed="server default", shop_date=str(config.SHOP_DATE), repeats=repeats,
                 cases=[c["id"] for c in cases], started=datetime.now(timezone.utc).isoformat(),
                 sha256={str(p.relative_to(config.ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
