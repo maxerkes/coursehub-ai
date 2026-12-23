@@ -34,15 +34,14 @@ class Session:
         addresses = re.findall(r"[\w.+%-]+@[\w.-]+\.[a-zA-Z]{2,}\b", message.lower())
         unique = set(addresses)
         email = addresses[0] if len(unique) == 1 and len(addresses) == message.count("@") else None
-        if email != self.email:
-            self.history.clear()
-            self.pending = None
-            self.email = self.customer_id = None
         customer = shop.find_customer(db, email) if email else None
-        if not customer:
+        # A first verified address completes the anonymous question.
+        if not customer or (self.customer_id is not None and
+                            (customer["id"] != self.customer_id or email != self.email)):
             self.history.clear()
             self.pending = None
             self.email = self.customer_id = None
+        if not customer:
             raise shop.ShopError("unknown_email")
         self.email, self.customer_id = customer["email"], customer["id"]
 

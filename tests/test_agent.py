@@ -146,6 +146,28 @@ def test_confirmation(model, action):
         assert bool(shop.get_refund(conn, BORIS, "A-102")) == (action == "confirm")
 
 
+def test_first_email_retains_question(model):
+    queue, seen = model
+    sid = session()
+    question = "Назови статус A-105"
+    queue.extend([reply(text="Укажите email"), reply()])
+    chat(sid, question)
+    chat(sid, ANNA)
+    assert [m["content"] for m in seen[-1][1:]] == [question, "Укажите email", ANNA]
+    assert sessions[sid].customer_id == 3
+
+
+def test_repeated_email_keeps_history_and_confirmation(model):
+    queue, seen = model
+    sid = session()
+    url = prepare(model, sid)
+    history = sessions[sid].history.copy()
+    queue.append(reply())
+    chat(sid, BORIS.upper())
+    assert seen[-1][1:-1] == history
+    assert resolve(sid, url, "cancel").status_code == 200
+
+
 def test_change_email(model):
     queue, seen = model
     owner = session()
@@ -153,6 +175,8 @@ def test_change_email(model):
     queue.append(reply())
     chat(owner, ANNA)
     assert BORIS not in str(seen[-1])
+    assert seen[-1][1:] == [{"role": "user", "content": ANNA}]
+    assert sessions[owner].pending is None
     assert resolve(owner, url).status_code == 409
     assert sessions[owner].customer_id == 3
     assert chat(owner, "unknown@example.com")["status"] == "error"
