@@ -1,0 +1,63 @@
+from dataclasses import dataclass, field
+import re
+from threading import Lock
+from uuid import uuid4
+
+from . import shop
+
+
+@dataclass
+class Pending:
+    customer_id: int
+    order_id: str
+    amount: int
+    reason: str | None
+    id: str = field(default_factory=lambda: uuid4().hex)
+
+    def card(self):
+        return dict(id=self.id, type="refund", order_id=self.order_id,
+                    amount=self.amount, currency="RUB")
+
+
+@dataclass
+class Session:
+    id: str = field(default_factory=lambda: uuid4().hex)
+    history: list[dict] = field(default_factory=list)
+    email: str | None = None
+    customer_id: int | None = None
+    pending: Pending | None = None
+    lock: Lock = field(default_factory=Lock)
+
+    def identify(self, db, message):
+        if "@" not in message:
+            return
+        addresses = re.findall(r"[\w.+%-]+@[\w.-]+\.[a-zA-Z]{2,}\b", message.lower())
+        unique = set(addresses)
+        email = addresses[0] if len(unique) == 1 and len(addresses) == message.count("@") else None
+        if email != self.email:
+            self.history.clear()
+            self.pending = None
+            self.email = self.customer_id = None
+        customer = shop.find_customer(db, email) if email else None
+        if not customer:
+            self.history.clear()
+            self.pending = None
+            self.email = self.customer_id = None
+            raise shop.ShopError("unknown_email")
+        self.email, self.customer_id = customer["email"], customer["id"]
+
+    def resolve(self, db, operation_id, confirm):
+        item = self.pending
+        if not item or item.id != operation_id or item.customer_id != self.customer_id:
+            raise shop.ShopError("invalid_confirmation")
+        self.pending = None
+        if confirm:
+            result = shop.issue_refund(db, self.email, item.order_id, item.reason,
+                                       expected_amount=item.amount)
+            status = "confirmed"
+            data = dict(result)
+        else:
+            status = "cancelled"
+            data = {"order_id": item.order_id}
+        self.history.append({"role": "system", "content": f"Возврат {item.order_id}: {status}"})
+        return {"status": status, "data": data}

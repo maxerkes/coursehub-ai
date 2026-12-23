@@ -8,3 +8,4 @@ node_modules/
 dist/
 *.gguf
 data/shop.db*
+logs/*.jsonl

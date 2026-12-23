@@ -3,9 +3,11 @@ from openai import OpenAIError
 from pydantic import BaseModel
 
 from . import llm
+from .chat import router
 from .config import LLM_MODEL
 
 app = FastAPI(title="CourseHub AI")
+app.include_router(router)
 
 
 class Health(BaseModel):

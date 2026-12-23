@@ -69,11 +69,14 @@ def check_refund_eligibility(db: Connection, email: str, order_id: str) -> int:
     return order["amount"]
 
 
-def issue_refund(db: Connection, email: str, order_id: str, reason: str | None = None):
+def issue_refund(db: Connection, email: str, order_id: str, reason: str | None = None,
+                 *, expected_amount: int | None = None):
     """Internal operation. Acquire the write lock before checking eligibility."""
     with db:
         db.execute("BEGIN IMMEDIATE")
         amount = check_refund_eligibility(db, email, order_id)
+        if expected_amount is not None and amount != expected_amount:
+            raise ShopError("amount_changed")
         db.execute("UPDATE orders SET status = 'refunded' WHERE id = ?", (order_id,))
         db.execute("""
             INSERT INTO refunds (order_id, amount, created_at, reason)
