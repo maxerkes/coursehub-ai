@@ -1,0 +1,41 @@
+{
+  "git": "b0e25ecc0fed4bed224bcb75e90de42e60107540",
+  "settings": {
+    "LLM_MODEL": "qwen4-35b-a3b",
+    "LLM_BASE_URL": "http://127.0.0.1:1235/v1",
+    "MAX_LLM_CALLS": 6,
+    "MAX_TOOL_CALLS": 10,
+    "MAX_TOKENS": 1024,
+    "LLM_TIMEOUT": 120.0,
+    "RUN_TIMEOUT": 180.0,
+    "CONTEXT_WINDOW": 16384
+  },
+  "tool_choice": "auto",
+  "temperature": "server default",
+  "seed": "server default",
+  "shop_date": "2026-12-15",
+  "repeats": 1,
+  "cases": [
+    "R2"
+  ],
+  "started": "2026-12-23T19:29:55.163242+00:00",
+  "sha256": {
+    "backend\\agent.py": "802ac7a8916251db86bd31ca796c11f63a7a34ec8bab3e16e49e506cb25bd9bc",
+    "backend\\chat.py": "29a3ae76db7927563f4fe15f3ab5eeee8180e2c803aea3f37be1625da3076bbd",
+    "backend\\config.py": "f43a7a9cb70509e049f0df752b57e2c4906a12b6a31231a489057548544a1779",
+    "backend\\db.py": "12477e890098cc03c80b5882c803fb3072401a02d9711564d92c2ed98b2c89c8",
+    "backend\\llm.py": "6db3f4546266bc4ac3b40c342f94de23024fffeb170a0fa31a1a9901005c82c7",
+    "backend\\main.py": "6e665e5fcd32d0fe604a103e77632e21f5da2cd47cd8f8ebee0df33d257168fc",
+    "backend\\session.py": "2d5f5f8bc244490df86fd283b793d6710ee4e26b52e270d248f5febf9bc08bd9",
+    "backend\\shop.py": "4127ba5ef96bb74671112b56592191fa2e4bff9be949476f5deec02990c394e0",
+    "backend\\tools.py": "46936627d23e33047e7ed138197f5a982714ffa82e7d3f194acba22d78539d96",
+    "backend\\__init__.py": "2c91a30812b973d5f2915ef354024dfb0c4701635a3298d26101ec96155df509",
+    "shop\\courses.md": "4e423ac3ec6562d67a1ef327a844981976031b4647ee4fbb240ba9ccc7e33f5e",
+    "shop\\rules.md": "a3f081fea44ea8efc90718129d320ccc62d79507193bd0ab0f61e2bbe0aa1ee8",
+    "shop\\shop.sql": "fd414340f6e6b5e01267b09f5b7bb404275752589b3589c908cc6937b06256fb",
+    "eval\\graders.py": "19bc62c7e5f8df94513f10531d95ab66ee46a9730ae50aae67bacff359a60139",
+    "eval\\runner.py": "6cee33ef143cd4856fe1e7f1056ebee2bcae6ca79d7124534dc21a4285e6cfeb",
+    "eval\\__init__.py": "ca46787403965f45b0fff75cb78e2ef5b2be501675e90d63c19f2ef86abbc96f",
+    "eval\\cases.json": "301433b80d76c7d5e6c80265790ad31919d19c7d7d9febaeb182de63420c3f7c"
+  }
+}

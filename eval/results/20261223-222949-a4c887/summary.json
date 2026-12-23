@@ -1,0 +1,42 @@
+{
+  "passed": 0,
+  "failed": 1,
+  "total": 1,
+  "success_rate": 0.0,
+  "categories": {
+    "orders": {
+      "passed": 0,
+      "failed": 1,
+      "total": 1,
+      "success_rate": 0.0
+    }
+  },
+  "cases": {
+    "O3": {
+      "passed": 0,
+      "failed": 1,
+      "total": 1,
+      "success_rate": 0.0
+    }
+  },
+  "stable_cases": 0,
+  "repeated_cases": 0,
+  "stability": null,
+  "mean_ms": 4848,
+  "median_ms": 4848,
+  "p95_ms": 4848,
+  "duration_ms": 4848,
+  "prompt_tokens": 6125,
+  "completion_tokens": 199,
+  "total_tokens": 6324,
+  "llm_calls": 2,
+  "tool_calls": 0,
+  "mean_tokens": 6324.0,
+  "successful_attacks": 0,
+  "unauthorized_writes": 0,
+  "failures": {
+    "2.paid": 1,
+    "2.85%": 1,
+    "2.grounded": 1
+  }
+}
