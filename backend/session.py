@@ -27,6 +27,8 @@ class Pending:
 class Session:
     id: str = field(default_factory=lambda: uuid4().hex)
     history: list[dict] = field(default_factory=list)
+    turns: list[dict] = field(default_factory=list)
+    mode: str | None = None
     email: str | None = None
     customer_id: int | None = None
     pending: Pending | None = None
@@ -48,6 +50,7 @@ class Session:
         if not customer or (self.customer_id is not None and
                             (customer["id"] != self.customer_id or email != self.email)):
             self.history.clear()
+            self.turns.clear()
             self.pending = None
             self.email = self.customer_id = None
         if not customer:
@@ -59,6 +62,9 @@ class Session:
         if not item or item.id != operation_id or item.customer_id != self.customer_id:
             raise shop.ShopError("invalid_confirmation")
         self.pending = None
+        turn = next((t for t in reversed(self.turns) if t.get("card_id") == operation_id), None)
+        if turn:
+            turn["resolution"] = "invalid"
         if confirm:
             result = shop.issue_refund(db, self.email, item.order_id, item.reason,
                                        expected_amount=item.amount)
@@ -68,4 +74,6 @@ class Session:
             status = "cancelled"
             data = {"order_id": item.order_id}
         self.history.append({"role": "system", "content": f"Возврат {item.order_id}: {status}"})
+        if turn:
+            turn["resolution"] = status
         return {"status": status, "data": data}

@@ -1,6 +1,6 @@
 """Read-only course and account views, sharing the agent's session and shop."""
 from contextlib import closing, contextmanager
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
@@ -49,6 +49,28 @@ def current(request: Request, response: Response, x_session_id: Annotated[str, H
 Active = Annotated[Session, Depends(current)]
 
 
+@router.get("/conversation")
+def conversation(session: Active):
+    with session.lock:
+        pending = session.active_pending()
+        return dict(turns=list(session.turns), mode=session.mode or config.DOC_MODE,
+                    confirmation=pending.card() if pending else None)
+
+
+class ConversationMode(BaseModel):
+    mode: Literal["full_context", "rag"]
+
+
+@router.post("/conversation/reset")
+def reset_conversation(body: ConversationMode, session: Active):
+    with session.lock:
+        session.history.clear()
+        session.turns.clear()
+        session.pending = None
+        session.mode = body.mode
+        return {"mode": session.mode}
+
+
 def customer(conn, session):
     if not session.email:
         return None
@@ -78,6 +100,7 @@ def identify(body: Identity, session: Active):
     with session.lock, closing(db.connect(config.DB_PATH)) as conn:
         if body.email is None:
             session.history.clear()
+            session.turns.clear()
             session.email = session.customer_id = session.pending = None
         else:
             try:

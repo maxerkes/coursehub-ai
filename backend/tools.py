@@ -50,14 +50,15 @@ REGISTRY = {
     "issue_certificate": (Order, "Создать сертификат по явной просьбе только после get_certificate с data=null."),
 }
 
-if config.DOC_MODE == "rag":
-    REGISTRY["search_knowledge"] = (
+REGISTRIES = {"full_context": REGISTRY, "rag": {**REGISTRY, "search_knowledge": (
         Knowledge, "Найти разделы правил магазина (rules) или описаний курсов (courses). "
-        "Используй для условий, сроков и сведений о курсах. Пустой список означает отсутствие совпадений.")
+        "Используй для условий, сроков и сведений о курсах. Пустой список означает отсутствие совпадений.")}}
+REGISTRY = REGISTRIES[config.DOC_MODE]
 
-TOOLS = [{"type": "function", "function": {
+MODE_TOOLS = {mode: [{"type": "function", "function": {
     "name": name, "description": description, "parameters": schema.model_json_schema()
-}} for name, (schema, description) in REGISTRY.items()]
+}} for name, (schema, description) in registry.items()] for mode, registry in REGISTRIES.items()}
+TOOLS = MODE_TOOLS[config.DOC_MODE]
 
 
 def execute(db, session, name, args):
@@ -95,12 +96,13 @@ def execute(db, session, name, args):
 
 
 def dispatch(db, session, name, raw, trace):
-    event = {"name": name if name in REGISTRY else "unknown", "arguments": {}}
+    registry = REGISTRIES[session.mode or config.DOC_MODE]
+    event = {"name": name if name in registry else "unknown", "arguments": {}}
     trace.append(event)
     try:
-        if name not in REGISTRY:
+        if name not in registry:
             raise shop.ShopError("unknown_tool")
-        args = REGISTRY[name][0].model_validate(json.loads(raw))
+        args = registry[name][0].model_validate(json.loads(raw))
         event["arguments"] = args.model_dump(exclude={"query", "reason"}, exclude_none=True)
         data = execute(db, session, name, args)
         event["result"] = {"ok": True, "count": len(data) if isinstance(data, list) else int(data is not None)}

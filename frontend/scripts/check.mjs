@@ -7,7 +7,8 @@ const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotio
 page.setDefaultTimeout(7500)
 const errors=[]
 page.on('pageerror',err=>errors.push(err.message))
-const path='../docs/screenshots'
+const base=process.env.TEST_UI||'http://127.0.0.1:5173'
+const path='../docs/screenshots-v2'
 await mkdir(path,{recursive:true})
 const button=name=>page.getByRole('button',{name,exact:true})
 const link=name=>page.getByRole('link',{name,exact:true}).first()
@@ -26,7 +27,7 @@ async function widths(){
   for(const w of [320,375,430,700,768,960,1110,1280,1440])await resize(w)
 }
 try{
-  await page.goto('http://127.0.0.1:5173/')
+  await page.goto(base+'/')
   await button('Войти по email').waitFor()
   await page.locator('.course').first().waitFor()
   await snap('overview')
@@ -78,13 +79,13 @@ try{
   await page.getByLabel('Статус заказа').selectOption('all')
   await page.getByPlaceholder('Номер заказа или название курса').fill('A-105')
   await button('Спросить AI').click()
-  assert.match(await page.locator('.draft').innerText(),/A-105/)
+  assert.match(await page.locator('textarea').inputValue(),/A-105/)
   await page.locator('.profile').click()
   await page.locator('#email').fill('boris.kim@example.com')
   await button('Сменить профиль').click()
   await page.getByRole('dialog').waitFor({state:'hidden'})
-  await page.locator('.placeholder').waitFor()
-  assert.equal(await page.locator('.draft').count(),0)
+  await page.locator('.welcome').waitFor()
+  assert.equal(await page.locator('textarea').inputValue(),'')
   await link('Мои заказы').click()
   await page.locator('.order').first().waitFor()
   assert.doesNotMatch(await page.locator('main').innerText(),/A-105/)
@@ -94,9 +95,9 @@ try{
   await button('Войти по email').waitFor()
   assert.equal(await page.locator('.order').count(),0)
   await link('Evaluation Lab').click()
-  await page.locator('.placeholder').waitFor()
+  await page.locator('.lab').waitFor()
   await page.route('**/api/courses',route=>route.fulfill({status:503}))
-  await page.goto('http://127.0.0.1:5173/courses')
+  await page.goto(base+'/courses')
   await button('Повторить').waitFor()
   await page.unroute('**/api/courses')
   await button('Повторить').click()

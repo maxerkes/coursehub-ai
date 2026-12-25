@@ -4,11 +4,13 @@ from pydantic import BaseModel
 
 from . import llm
 from .chat import router
+from .lab import router as lab
 from .portal import router as portal
 from .config import LLM_MODEL
 
 app = FastAPI(title="CourseHub AI")
 app.include_router(router)
+app.include_router(lab)
 app.include_router(portal)
 
 

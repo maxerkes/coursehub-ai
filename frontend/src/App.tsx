@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowRight, BookOpen, ChevronDown, ChevronRight, CircleHelp, FlaskConical, LayoutDashboard, LogOut, Mail, Menu, Monitor, Moon, PanelLeft, ReceiptText, Sparkles, Sun, UserRound } from 'lucide-react'
@@ -51,15 +51,8 @@ function Identity({customer,submit,pending,error}:{
   </form>
 }
 
-function Placeholder({evaluation=false,question}:{evaluation?:boolean;question?:string}){
-  const Icon=evaluation?FlaskConical:Sparkles
-  return <div className="placeholder panel">
-    <span className="badge-icon"><Icon/></span><h1>{evaluation?'Evaluation Lab':'AI-ассистент'}</h1>
-    <p>{evaluation?'Здесь появятся результаты проверок агента и сравнение версий.':'Чат пока в разработке. Здесь можно будет задать вопрос о курсе или заказе.'}</p>
-    {!evaluation&&question&&<div className="draft"><strong>Ваш вопрос</strong><p>{question}</p><small>Сообщение ещё не отправлено</small></div>}
-    <Button asChild variant="outline"><Link to={question&&!evaluation?'/orders':'/'}>{question&&!evaluation?'Вернуться к заказам':'Вернуться к обзору'}</Link></Button>
-  </div>
-}
+const Assistant=lazy(()=>import('@/pages/Assistant'))
+const Evaluation=lazy(()=>import('@/pages/Evaluation'))
 
 export function App(){
   const [dark,setDark]=useState(()=>document.documentElement.classList.contains('dark'))
@@ -118,14 +111,14 @@ export function App(){
       </header>
       <main id="content" tabIndex={-1}>
         {location.pathname==='/courses'?<Catalog/>:q.isPending||identity.isPending?<Loading/>:
-          q.isError?<Failure error={q.error} retry={q.refetch}/>:<Routes key={customer?.email??'guest'}>
+          q.isError?<Failure error={q.error} retry={q.refetch}/>:<Suspense fallback={<Loading/>}><Routes key={customer?.email??'guest'}>
             <Route path="/" element={<Overview profile={q.data} login={login}/>}/>
             <Route path="/orders" element={customer?<Orders owner={customer.email} ask={question=>{setDraft(question);navigate('/assistant')}}/>:
               <><PageTitle title="Мои заказы"/><Guest login={login}/></>}/>
-            <Route path="/assistant" element={<Placeholder question={customer?draft:''}/>}/>
-            <Route path="/evaluation" element={<Placeholder evaluation/>}/>
+            <Route path="/assistant" element={<Assistant draft={customer?draft:''}/>}/>
+            <Route path="/evaluation" element={<Evaluation/>}/>
             <Route path="*" element={<Navigate to="/" replace/>}/>
-          </Routes>}
+          </Routes></Suspense>}
       </main>
     </div>
     <Modal open={dialog==='menu'} close={close} title="Навигация" drawer>{sidebar}</Modal>
